@@ -1,0 +1,45 @@
+ANTARESS KIDS-2: суреттер мен иллюстрациялар авторлары / авторы фотографий и иллюстраций
+
+PHOTOS (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/)
+
+activities/table-game.webp: Kristin Hardwick, https://stocksnap.io/photo/children-playing-G02Q6IVO8J
+gallery/block-tower.webp: Markus Spiske, https://stocksnap.io/photo/kid-child-JYH2RCL3CA
+gallery/tricycle.webp: Candace McDaniel, https://stocksnap.io/photo/child-tricycle-ULU3U1NPOR
+gallery/playground.webp: freestocks.org, https://www.flickr.com/photos/135396164@N05/29183441953
+gallery/colour-blocks.webp: Birch Landing Home, https://stocksnap.io/photo/children-toys-R8U6CVZ24Q
+gallery/wooden-toys.webp: Juhele_CZ, https://www.flickr.com/photos/96541566@N06/54804754872
+gallery/laughing-boy.webp: Ben White, https://stocksnap.io/photo/baby-kid-WTI11TRZ8F
+kindergarten/peekaboo.webp: Aaron Mello, https://stocksnap.io/photo/people-kid-99XNQ9NFW8
+activities/drawing-girl.webp: Direct Media, https://stocksnap.io/photo/child-homework-GV5GIEXDBA
+activities/drawing-hands.webp: Freestocks.org, https://stocksnap.io/photo/kid-child-34LMI1479H
+gallery/running.webp: Family Moments, https://stocksnap.io/photo/kids-playing-MQJR2N5ZH2
+gallery/friends.webp: Trinity Kubassek, https://stocksnap.io/photo/children-happy-PZC8QNTP4Z
+activities/alphabet.webp: Olu Eletu, https://stocksnap.io/photo/alphabeth-abc-Q5FJUK9OFH
+activities/chess.webp: Kristin Hardwick, https://stocksnap.io/photo/chess-board-NUAITIXILP
+
+3D ILLUSTRATIONS (images/decor): Microsoft Fluent Emoji, https://github.com/microsoft/fluentui-emoji
+
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE
+
+FONTS: Nunito, Onest (SIL Open Font License 1.1, Google Fonts)
+ICONS: Lucide (ISC), Simple Icons (CC0)

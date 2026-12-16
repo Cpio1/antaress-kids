@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #1455ff;
+  --color-electric: #009dff;
+  --color-sky: #65d5ff;
+  --color-mist: #eaf7ff;
+  --color-ink: #102b70;
+  --color-sun: #ffd83d;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-nunito), var(--font-onest), system-ui, sans-serif;
+}
+
+/*
+ * desk — десктопная композиция. При крупном тексте (версия для слабовидящих) она
+ * отключается, и даже на большом экране работает просторная одноколоночная вёрстка.
+ */
+@custom-variant desk {
+  @media (width >= 1024px) {
+    html:not([data-size]) & {
+      @slot;
+    }
+  }
+}
+@custom-variant widenav {
+  @media (width >= 1200px) {
+    html:not([data-size]) & {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: only light;
+  --zoom: 1;
+  --header: 3.75rem;
+  --planet: #009dff;
+  --royal-deep: #0d48e6;
+}
+
+html {
+  /* Весь макет измеряется в rem, а rem плавно следует за экраном. */
+  font-size: calc(clamp(14px, 4.1vw, 17px) * var(--zoom));
+  background: var(--color-royal);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (width >= 1024px) {
+  html {
+    /* Учитываем и ширину, и высоту, чтобы секция помещалась в окно ноутбука. */
+    font-size: calc(clamp(13.5px, min(1.1vw, 2.15svh), 26px) * var(--zoom));
+  }
+}
+
+/* Плавность включается после загрузки, чтобы прямая ссылка сразу открывала нужную секцию. */
+html[data-smooth] {
+  scroll-behavior: smooth;
+}
+
+html[data-size="1"] {
+  --zoom: 1.25;
+}
+html[data-size="2"] {
+  --zoom: 1.5;
+}
+
+html[data-booting] body {
+  visibility: hidden;
+}
+
+body {
+  color: var(--color-ink);
+  background: var(--color-royal);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+
+/* Двойная обводка видна и на синем, и на белом фоне. */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff;
+}
+
+@layer components {
+  .section {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--header));
+    scroll-margin-top: var(--header);
+    padding: 1.75rem 0 3.75rem;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-left: max(1.15rem, env(safe-area-inset-left));
+    padding-right: max(1.15rem, env(safe-area-inset-right));
+  }
+  .h2 {
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .img-fallback {
+    display: none;
+  }
+}
+
+@media (width >= 1024px) {
+  html:not([data-size]) .section {
+    padding: 1.5rem 0 3.75rem;
+  }
+  html:not([data-size]) .wrap {
+    /* Боковое поле вмещает плавающую кнопку WhatsApp. */
+    max-width: 88rem;
+    padding-inline: 4.75rem;
+  }
+  html:not([data-size]) .h2 {
+    font-size: 3.1rem;
+  }
+}
+
+/* Медленное покачивание фигурок */
+@keyframes drift {
+  from {
+    translate: 0 -0.25rem;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 0.3rem;
+    rotate: 3deg;
+  }
+}
+.drift {
+  animation: drift 5s ease-in-out infinite alternate;
+}
+.drift:nth-of-type(even) {
+  animation-delay: -2.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-smooth] {
+    scroll-behavior: auto;
+  }
+  .drift {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Версия для слабовидящих (включается только вручную) ---------- */
+html[data-smooth][data-nomotion] {
+  scroll-behavior: auto;
+}
+html[data-nomotion] *,
+html[data-nomotion] *::before,
+html[data-nomotion] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-noimg] img,
+html[data-noimg] video {
+  display: none !important;
+}
+html[data-noimg] .img-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18%;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+  background: var(--color-mist);
+}
+
+/*
+ * Правило палитры: белый текст стоит только на royal и ink, тёмный — на остальных цветах.
+ * Поэтому для смены схемы достаточно переопределить переменные.
+ */
+html[data-contrast="high"] {
+  --color-royal: #002a9e;
+  --color-electric: #a6e2ff;
+  --color-sky: #c9efff;
+  --color-mist: #ffffff;
+  --color-ink: #00103d;
+  --color-sun: #ffe14d;
+  --planet: #8ad8ff;
+}
+html[data-contrast="mono"] {
+  --color-royal: #000000;
+  --color-electric: #ffffff;
+  --color-sky: #e4e4e4;
+  --color-mist: #ffffff;
+  --color-ink: #000000;
+  --color-sun: #ffffff;
+  --planet: #b5b5b5;
+}
+html[data-contrast="mono"] :is(img, video, iframe) {
+  filter: grayscale(1) contrast(1.1);
+}
+html[data-contrast] .outlined {
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+html[data-contrast] .shape path {
+  stroke: var(--color-ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+html[data-contrast] .section {
+  border-top: 2px solid var(--color-ink);
+}
+html[data-contrast] .bg-scene {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+}
+.lightbox-photo {
+  animation: photo-in 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-photo {
+    animation: none;
+  }
+}
